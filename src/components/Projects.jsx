@@ -15,6 +15,7 @@ const projects = [
     features:
       "A motorcycle parts store with a saved shopping cart and stock limits. An admin dashboard lets staff manage products, categories and orders.",
     github: "https://github.com/vaitheeswaran02/E-commerce-",
+    
   },
   {
     id: "rfid-attendance",
@@ -35,6 +36,7 @@ const projects = [
       "Car price prediction using supervised learning models, data preprocessing, feature encoding, model evaluation and an interactive Streamlit interface.",
     github:
       "https://github.com/vaitheeswaran02/MlProject.git",
+    
   },
   {
     title: "Credit Card Fraud Detection",
@@ -52,6 +54,7 @@ const projects = [
       "Bank management system with user authentication, account management, transaction processing, and a web-based interface.",
     github:
       "https://github.com/vaitheeswaran02",
+    
   },
 ];
 
