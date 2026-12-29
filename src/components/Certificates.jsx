@@ -8,6 +8,7 @@ const certificates = [
     issuer: "Oracle",
     image: "/certificates/certificate2.jpeg",
   },
+  
   {
     title: "UI/UX Design",
     issuer: "Great Learning",
