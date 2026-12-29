@@ -9,6 +9,7 @@ import TechArtwork from "./TechArtwork";
 
 const groups = [
   {
+    
     title: "Web Development",
     artwork: "web",
     project: "biker-spare-parts",
@@ -32,6 +33,7 @@ const groups = [
     ],
   },
   {
+    
     title: "Machine Learning",
     artwork: "learning",
     project: "car-price-prediction",
@@ -124,6 +126,7 @@ function TechGroup({ group }) {
           {title}
         </Typography>
         <Box
+          
           component="ul"
           sx={{
             listStyle: "none", p: 0, mt: 2.5, mb: 2.5,
