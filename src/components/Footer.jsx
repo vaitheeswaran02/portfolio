@@ -23,6 +23,7 @@ function Footer() {
           gap: 2,
           textAlign: "center",
         },
+        
       }}
     >
       
