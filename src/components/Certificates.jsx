@@ -1,42 +1,30 @@
 import { Box, Typography, Card, CardMedia, CardContent, Button } from "@mui/material";
 
-const certificates = [
-  
-  {
-    
-    title: "oracle cloud infrastructure foundation",
-    issuer: "oracle",
-    image: "/certificates/certificate2.jpeg",
-    pdf: "https://github.com/vaitheeswaran02",
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 
-    
+const certificates = [
+  {
+    title: "Oracle Cloud Infrastructure Foundations",
+    issuer: "Oracle",
+    image: "/certificates/certificate2.jpeg",
   },
   {
-   
-    title: "ui/ux design",
+    title: "UI/UX Design",
     issuer: "Great Learning",
     image: "/certificates/certificate3.jpeg",
-    pdf: "https://github.com/vaitheeswaran02",
   },
   {
-   
     title: "HTML, CSS",
     issuer: "Coursera",
     image: "/certificates/certificate4.jpg",
-    pdf: "https://github.com/vaitheeswaran02",
   },
-  {
-   
-    title: "prompt engineering",
-    issuer: "IBM",
-    image: "/certificates/certificate5.jpeg",
-    pdf: "https://github.com/vaitheeswaran02",
-  },
+  { title: "Prompt Engineering", issuer: "IBM" },
 ];
 
-function CertificateCard({ certificate }) {
+function CertificateCard({ certificate, duplicate }) {
   return (
     <Card
+      aria-hidden={duplicate || undefined}
       sx={{
         flex: {
           xs: "0 0 calc(100vw - 30px)",
@@ -46,10 +34,12 @@ function CertificateCard({ certificate }) {
 
         minHeight: 450,
 
-        border: "1px solid #D5D4CE",
+        border: 1,
+        borderColor: "divider",
         borderRadius: 0,
 
-        background: "#FFFFFF",
+        bgcolor: "background.card",
+        backgroundImage: "none",
 
         overflow: "hidden",
 
@@ -57,48 +47,39 @@ function CertificateCard({ certificate }) {
 
         "&:hover": {
           transform: "translateY(-6px)",
-          borderColor: "#D4A017",
+          borderColor: "primary.main",
           boxShadow:
             "0 15px 30px rgba(0,0,0,0.08)",
         },
       }}
     >
-      <CardMedia
-        component="img"
-        image={certificate.image}
-        alt={certificate.title}
-        sx={{
-          width: "100%",
-          aspectRatio: "1.4 / 1",
-          objectFit: "cover",
-
-          borderBottom:
-            "3px solid #D4A017",
-        }}
-      />
-
-      <CardContent
-        sx={{
-          padding: 3,
-        }}
-      >
-        <Typography
+      {certificate.image ? (
+        <CardMedia
+          component="img"
+          image={certificate.image}
+          loading="lazy"
+          alt={`${certificate.title} certificate from ${certificate.issuer}`}
+          sx={{ width: "100%", aspectRatio: "1.4 / 1", objectFit: "cover", borderBottom: "3px solid #D4A017" }}
+        />
+      ) : (
+        <Box
+          aria-hidden="true"
           sx={{
-            color: "#A87900",
-            fontSize: 10,
-            fontWeight: 700,
+            display: "grid", placeItems: "center", aspectRatio: "1.4 / 1",
+            bgcolor: "background.preview", color: "primary.main", borderBottom: "3px solid",
           }}
         >
-          {certificate.number}
-        </Typography>
-
+          <WorkspacePremiumOutlinedIcon sx={{ fontSize: 88 }} />
+        </Box>
+      )}
+      <CardContent sx={{ padding: 3 }}>
         <Typography
           sx={{
             marginTop: 1.5,
             fontSize: 20,
             lineHeight: 1.15,
             fontWeight: 700,
-            color: "#252525",
+            color: "secondary.main",
           }}
         >
           {certificate.title}
@@ -107,37 +88,28 @@ function CertificateCard({ certificate }) {
         <Typography
           sx={{
             marginTop: 0.7,
-            color: "#6B6B6B",
+            color: "text.secondary",
             fontSize: 12,
           }}
         >
           {certificate.issuer}
         </Typography>
 
-        <Button
-          href={certificate.pdf}
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{
-            marginTop: 2,
-            padding: 0,
-
-            color: "#252525",
-
-            borderBottom:
-              "2px solid #D4A017",
-
-            borderRadius: 0,
-
-            "&:hover": {
-              color: "#A87900",
-              background: "transparent",
-            },
-          }}
-          
-        >
-          View Certificate ↗
-        </Button>
+        {certificate.image && (
+          <Button
+            href={certificate.image}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={duplicate ? -1 : undefined}
+            aria-label={`View certificate for ${certificate.title}`}
+            sx={{
+              mt: 2, p: 0, color: "secondary.main", borderBottom: "2px solid #D4A017",
+              borderRadius: 0, "&:hover": { color: "text.accent", background: "transparent" },
+            }}
+          >
+            View Certificate ↗
+          </Button>
+        )}
       </CardContent>
     </Card>
   );
@@ -164,10 +136,10 @@ function Certificates() {
           md: 15,
         },
 
-        background: "#F4F3EF",
+        bgcolor: "background.default",
 
-        borderTop:
-          "1px solid #D5D4CE",
+        borderTop: 1,
+        borderColor: "divider",
 
         overflow: "hidden",
       }}
@@ -182,18 +154,7 @@ function Certificates() {
           margin: "0 auto",
         }}
       >
-        <Typography
-          sx={{
-            color: "#A87900",
-            fontSize: 11,
-            fontWeight: 700,
-            letterSpacing: "0.2em",
-          }}
-        >
-        
-        </Typography>
-
-        <Typography
+        <Typography component="h2"
           sx={{
             marginTop: 2,
 
@@ -208,7 +169,7 @@ function Certificates() {
 
             letterSpacing: "-0.06em",
 
-            color: "#252525",
+            color: "secondary.main",
           }}
         >
           Certificates
@@ -269,7 +230,8 @@ function Certificates() {
           {marqueeCertificates.map(
             (certificate, index) => (
               <CertificateCard
-                key={`${certificate.number}-${index}`}
+                key={`${certificate.title}-${index}`}
+                duplicate={index >= certificates.length}
                 certificate={certificate}
               />
             )

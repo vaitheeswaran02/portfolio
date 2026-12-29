@@ -54,7 +54,7 @@ function Home() {
   ======================================================= */
 
   const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
+  const [displayText, setDisplayText] = useState(roles[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   /* =======================================================
@@ -111,7 +111,9 @@ function Home() {
      SMOOTH SCROLL
   ======================================================= */
 
-  const scrollTo = (id) => {
+  const scrollTo = (event, id) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
     });
@@ -141,7 +143,7 @@ function Home() {
         display: "grid",
 
         gridTemplateColumns: {
-          xs: "1fr",
+          xs: "minmax(0, 1fr)",
           md: "1fr 0.9fr",
         },
 
@@ -149,7 +151,7 @@ function Home() {
 
         gap: {
           xs: 6,
-          md: 9,
+          md: "min(5.3vw, 72px)",
         },
 
         overflow: "hidden",
@@ -288,9 +290,9 @@ function Home() {
 
         <Typography
           sx={{
-            color: "#A87900",
+            color: "text.accent",
 
-            fontSize: "11px",
+            fontSize: "22px",
 
             fontWeight: 700,
 
@@ -299,7 +301,7 @@ function Home() {
             mb: 2,
           }}
         >
-          <h1>👋 HI! I'M</h1>
+          👋 HI! I'M
         </Typography>
 
         {/* NAME */}
@@ -308,14 +310,14 @@ function Home() {
           component="h1"
           sx={{
             fontSize: {
-              xs: "52px",
+              xs: "min(11.5vw, 52px)",
               sm: "65px",
-              md: "82px",
+              md: "min(6.2vw, 82px)",
             },
 
             lineHeight: 0.95,
 
-            color: "#252525",
+            color: "secondary.main",
 
             fontWeight: 800,
 
@@ -354,7 +356,7 @@ function Home() {
 
               fontWeight: 700,
 
-              color: "#D4A017",
+              color: "text.accent",
 
               lineHeight: 1.3,
 
@@ -381,7 +383,7 @@ function Home() {
                   md: "32px",
                 },
 
-                backgroundColor: "#D4A017",
+                backgroundColor: "primary.main",
 
                 marginLeft: "6px",
 
@@ -417,7 +419,8 @@ function Home() {
         >
           <Button
             variant="contained"
-            onClick={() => scrollTo("projects")}
+            href="#projects"
+            onClick={(event) => scrollTo(event, "projects")}
             endIcon={<ArrowForwardIcon />}
           >
             View Projects
@@ -425,7 +428,9 @@ function Home() {
 
           <Button
             variant="outlined"
-            onClick={() => scrollTo("contact")}
+            sx={{ color: "text.accent", borderColor: "primary.main" }}
+            href="#contact"
+            onClick={(event) => scrollTo(event, "contact")}
           >
             Contact Me
           </Button>
@@ -448,8 +453,8 @@ function Home() {
             component="a"
             href="https://github.com/vaitheeswaran02"
             target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
+            rel="me noopener noreferrer"
+            aria-label="Vaitheeswaran S on GitHub"
             sx={{
               width: "58px",
 
@@ -459,14 +464,14 @@ function Home() {
 
               border: "1px solid #D4A017",
 
-              color: "#252525",
+              color: "secondary.main",
 
               transition: "all 0.3s ease",
 
               "&:hover": {
-                backgroundColor: "#D4A017",
+                backgroundColor: "primary.main",
 
-                color: "#FFFFFF",
+                color: "primary.contrastText",
 
                 transform: "translateY(-3px)",
 
@@ -488,8 +493,8 @@ function Home() {
             component="a"
             href="https://www.linkedin.com/in/vaitheeswaran02/"
             target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
+            rel="me noopener noreferrer"
+            aria-label="Vaitheeswaran S on LinkedIn"
             sx={{
               width: "58px",
 
@@ -499,14 +504,14 @@ function Home() {
 
               border: "1px solid #D4A017",
 
-              color: "#252525",
+              color: "secondary.main",
 
               transition: "all 0.3s ease",
 
               "&:hover": {
-                backgroundColor: "#D4A017",
+                backgroundColor: "primary.main",
 
-                color: "#FFFFFF",
+                color: "primary.contrastText",
 
                 transform: "translateY(-3px)",
 
@@ -537,14 +542,14 @@ function Home() {
 
               border: "1px solid #D4A017",
 
-              color: "#252525",
+              color: "secondary.main",
 
               transition: "all 0.3s ease",
 
               "&:hover": {
-                backgroundColor: "#D4A017",
+                backgroundColor: "primary.main",
 
-                color: "#FFFFFF",
+                color: "primary.contrastText",
 
                 transform: "translateY(-3px)",
 
@@ -580,6 +585,8 @@ function Home() {
 
           width: "100%",
 
+          "--portrait-size": { xs: "270px", sm: "330px", md: "min(32vw, 410px)" },
+
           minHeight: {
             xs: 400,
             md: 550,
@@ -599,17 +606,8 @@ function Home() {
           sx={{
             position: "absolute",
 
-            width: {
-              xs: 292,
-              sm: 352,
-              md: 432,
-            },
-
-            height: {
-              xs: 292,
-              sm: 352,
-              md: 432,
-            },
+            width: "calc(var(--portrait-size) + 22px)",
+            aspectRatio: "1",
 
             borderRadius: "50%",
 
@@ -624,28 +622,19 @@ function Home() {
         />
 
         {/* =================================================
-            WHITE INNER RING
+            INNER RING
         ================================================= */}
 
         <Box
           sx={{
             position: "absolute",
 
-            width: {
-              xs: 282,
-              sm: 342,
-              md: 422,
-            },
-
-            height: {
-              xs: 282,
-              sm: 342,
-              md: 422,
-            },
+            width: "calc(var(--portrait-size) + 12px)",
+            aspectRatio: "1",
 
             borderRadius: "50%",
 
-            background: "#FFFFFF",
+            bgcolor: "background.paper",
 
             zIndex: 1,
           }}
@@ -657,22 +646,16 @@ function Home() {
 
         <Box
           component="img"
-          src="/assets/profile2.png"
-          alt="Vaitheeswaran"
+          src="/assets/vaitheeswarangct.jpg"
+          alt="Vaitheeswaran S (Vaithesh)"
+          width={1254}
+          height={1254}
+          fetchPriority="high"
           sx={{
             position: "relative",
 
-            width: {
-              xs: 270,
-              sm: 330,
-              md: 410,
-            },
-
-            height: {
-              xs: 270,
-              sm: 330,
-              md: 410,
-            },
+            width: "var(--portrait-size)",
+            height: "var(--portrait-size)",
 
             objectFit: "cover",
 

@@ -20,9 +20,9 @@ const socialButtonSx = {
   borderRadius: "30px",
   transition: "all 0.3s ease",
   "&:hover": {
-    color: "#FFFFFF",
-    backgroundColor: "#D4A017",
-    borderColor: "#D4A017",
+    color: "primary.contrastText",
+    bgcolor: "primary.main",
+    borderColor: "primary.main",
     transform: "translateY(-5px)",
     boxShadow: "0 8px 20px rgba(212,160,23,0.25)",
   },
@@ -33,7 +33,7 @@ function Contact() {
     <Box
       id="contact"
       sx={{
-        background: "#252525",
+        bgcolor: "background.contact",
         color: "#FFFFFF",
         py: {
           xs: 10,
@@ -93,21 +93,29 @@ function Contact() {
                 color: "#FFFFFF",
               }}
             >
-              Feel free to connect with me through any of the platforms below.
+              Connect with me on{" "}
+              <Box
+                component="a"
+                href="https://www.linkedin.com/in/vaitheeswaran02/"
+                target="_blank"
+                rel="me noopener noreferrer"
+                sx={{ color: "primary.light", textUnderlineOffset: "4px" }}
+              >
+                LinkedIn
+              </Box>{" "}
+              to talk about my projects or working together.
             </Typography>
 
             <Stack
               direction="row"
-              spacing={1.5}
-              alignItems="center"
-              flexWrap="wrap"
+              sx={{ alignItems: "center", flexWrap: "wrap", gap: 1.5 }}
             >
               <IconButton
                 component="a"
                 href="https://github.com/vaitheeswaran02"
                 target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
+                rel="me noopener noreferrer"
+                aria-label="Vaitheeswaran S on GitHub"
                 sx={socialButtonSx}
               >
                 <GitHubIcon fontSize="medium" />
@@ -117,8 +125,8 @@ function Contact() {
                 component="a"
                 href="https://www.linkedin.com/in/vaitheeswaran02/"
                 target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
+                rel="me noopener noreferrer"
+                aria-label="Vaitheeswaran S on LinkedIn"
                 sx={socialButtonSx}
               >
                 <LinkedInIcon fontSize="medium" />

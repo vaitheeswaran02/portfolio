@@ -1,3 +1,6 @@
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import theme from "./theme";
 import Navbar from "./components/navbar";
 import Home from "./components/Home";
 import About from "./components/About";
@@ -8,7 +11,8 @@ import Footer from "./components/Footer";
 
 function App() {
   return (
-    <>
+    <ThemeProvider theme={theme} defaultMode="system">
+      <CssBaseline />
       <Navbar />
 
       <main>
@@ -20,7 +24,7 @@ function App() {
       </main>
 
       <Footer />
-    </>
+    </ThemeProvider>
   );
 }
 

@@ -1,5 +1,6 @@
 import { Box, Typography, Button } from "@mui/material";
 import { keyframes } from "@emotion/react";
+import TechStack from "./TechStack";
 
 const skills = [
   {
@@ -53,7 +54,8 @@ function About() {
     <Box
       id="about"
       sx={{
-        borderTop: "1px solid #D5D4CE",
+        borderTop: 1,
+        borderColor: "divider",
         width: "92%",
         maxWidth: "1180px",
         mx: "auto",
@@ -61,6 +63,7 @@ function About() {
       }}
     >
       <Typography
+        component="h2"
         sx={{
           fontSize: {
             xs: 45,
@@ -92,21 +95,21 @@ function About() {
               fontWeight: 500,
             }}
           >
-            I am a final-year Computer Science and Engineering student
-            passionate about building practical and innovative technology
-            solutions.
+            I’m Vaitheeswaran S, also known as Vaithesh. I’m a final-year
+            Computer Science and Engineering (CSE) student at Government College
+            of Technology (GCT), Coimbatore.
           </Typography>
 
           <Typography
             sx={{
               mt: 3,
-              color: "#6B6B6B",
+              color: "text.secondary",
               fontSize: 15,
             }}
           >
-            My interests include web development, artificial intelligence,
-            machine learning and IoT. I enjoy developing responsive
-            applications and solving real-world problems through technology.
+            I build web apps and connected devices, from a motorcycle parts store
+            to an RFID attendance system. My machine learning projects explore
+            car prices and credit card fraud detection.
           </Typography>
 
           <Button
@@ -115,13 +118,13 @@ function About() {
             sx={{
               mt: 3,
               px: 0,
-              color: "#A87900",
+              color: "text.accent",
               borderBottom: "2px solid #D4A017",
               borderRadius: 0,
               fontWeight: 700,
               "&:hover": {
                 backgroundColor: "transparent",
-                color: "#D4A017",
+                color: "secondary.main",
               },
             }}
           >
@@ -160,9 +163,11 @@ function About() {
             {marqueeSkills.map((skill, index) => (
               <Box
                 key={`${skill.number}-${index}`}
+                aria-hidden={index >= skills.length || undefined}
                 sx={{
                   py: 3,
-                  borderTop: "1px solid #D5D4CE",
+                  borderTop: 1,
+                  borderColor: "divider",
                   display: {
                     xs: index >= skills.length ? "none" : "grid",
                     md: "grid",
@@ -172,7 +177,7 @@ function About() {
               >
                 <Typography
                   sx={{
-                    color: "#A87900",
+                    color: "text.accent",
                     fontWeight: 700,
                     fontSize: 11,
                   }}
@@ -185,7 +190,7 @@ function About() {
 
                   <Typography
                     sx={{
-                      color: "#6B6B6B",
+                      color: "text.secondary",
                       fontSize: 13,
                       mt: 0.5,
                     }}
@@ -198,6 +203,8 @@ function About() {
           </Box>
         </Box>
       </Box>
+
+      <TechStack />
     </Box>
   );
 }

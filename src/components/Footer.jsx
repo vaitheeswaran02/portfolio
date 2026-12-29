@@ -1,4 +1,5 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 
 function Footer() {
   
@@ -39,22 +40,27 @@ function Footer() {
         © 2026 Vaitheeswaran. All rights reserved.
       </Typography>
 
-      <Typography
-        component="a"
-        href="#home"
+      <Button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0 })}
+        variant="contained"
+        disableElevation
+        endIcon={<ArrowUpwardIcon />}
         sx={{
-          color: "#AAAAAA",
-          textDecoration: "none",
-          fontSize: "11px",
-
-          "&:hover": {
-            color: "#D4A017",
-          },
+          minHeight: 44,
+          px: 2.5,
+          borderRadius: "7px",
+          backgroundColor: "#D4A017",
+          color: "#1A1A1A",
+          fontSize: "13px",
+          fontWeight: 700,
+          textTransform: "none",
+          "&:hover": { backgroundColor: "#E5B633" },
+          "&:focus-visible": { outline: "2px solid white", outlineOffset: 3 },
         }}
       >
-        Back to Top ↑
-        
-      </Typography>
+        Back to Top
+      </Button>
     </Box>
   );
 }
