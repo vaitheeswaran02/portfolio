@@ -15,6 +15,7 @@ function BrowserWindows({ face, edge }) {
           <path d="M86 8h15" opacity=".55" strokeWidth="2" />
           {layer === 0 && (
             <path className="signal" d="M42 35 31 44l11 9m17-23-9 28m18-23 11 9-11 9" strokeWidth="3.6" />
+          
           )}
         </g>
       ))}
@@ -41,6 +42,7 @@ function Database({ face, edge }) {
       <ellipse cy="-29" rx="13" ry="4" fill="currentColor" stroke="none" />
       <path d="M-67 8v-48m134 48v-48" strokeDasharray="2 5" opacity=".55" />
     </g>
+    
   );
 }
 
@@ -72,6 +74,7 @@ function Network({ face }) {
     </g>
   );
 }
+
 
 function Chip({ face, edge }) {
   return (
