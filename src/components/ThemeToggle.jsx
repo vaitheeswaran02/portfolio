@@ -12,6 +12,7 @@ function Sun() {
   );
 }
 
+
 function Moon() {
   return (
     <path
@@ -52,6 +53,7 @@ export default function ThemeToggle() {
         "& .symbol": {
           color: "primary.contrastText",
           transformOrigin: "14px 36px",
+          
           transform: dark ? "rotate(-180deg)" : "rotate(0deg)",
         },
         "@media (prefers-reduced-motion: no-preference)": {
