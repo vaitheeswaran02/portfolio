@@ -81,6 +81,7 @@ function Home() {
         // Add one character
         setDisplayText(
           currentRole.substring(0, displayText.length + 1)
+          
         );
 
         // Start deleting after complete text
@@ -115,6 +116,7 @@ function Home() {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     document.getElementById(id)?.scrollIntoView({
+      
       behavior: "smooth",
     });
   };
