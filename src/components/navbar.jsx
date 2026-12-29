@@ -12,6 +12,7 @@ import {
   ListItemButton,
   ListItemText,
   Box,
+  
 } from "@mui/material";
 
 import ThemeToggle from "./ThemeToggle";
@@ -51,6 +52,7 @@ function ScrollProgress() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       observer.disconnect();
+      
     };
   }, []);
 
